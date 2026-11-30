@@ -1,42 +1,134 @@
-# Capacidades lógicas do helpdesk. A aplicação só conhece os model_name abaixo;
-# o modelo físico, o provider e a credencial de cada um vivem só aqui.
-# Preços por token conforme provider-fake/README.md (sem eles, o custo é zero e o orçamento nunca estoura).
+# Capacidades lógicas do helpdesk (ADR 0004). A aplicação só conhece os nomes "helpdesk-*" sem sufixo;
+# o modelo físico, o provider e a credencial de cada destino vivem só aqui.
+#   <capacidade>       destino primário
+#   <capacidade>-alt   fallback técnico: modelo equivalente (large) no outro provider
+#   <capacidade>-weak  fallback com modelo fraco (mini), só onde o ADR 0008 aceita
+# Preços conforme provider-fake/README.md: sem eles, o custo é zero e nenhum orçamento estoura.
+# timeout: limite por tentativa (s); stream_timeout: limite sem receber bytes no streaming (s).
 
 model_list:
+  # F1
   - model_name: helpdesk-classify
     litellm_params:
       model: openai/gpt-fake-large
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
+      timeout: 3
       input_cost_per_token: 0.0000025
       output_cost_per_token: 0.00001
-
-  - model_name: helpdesk-extract
+  - model_name: helpdesk-classify-alt
     litellm_params:
-      model: openai/gpt-fake-large
+      model: anthropic/claude-fake-large
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 3
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000015
+  - model_name: helpdesk-classify-weak
+    litellm_params:
+      model: openai/gpt-fake-mini
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
-      input_cost_per_token: 0.0000025
-      output_cost_per_token: 0.00001
+      timeout: 3
+      input_cost_per_token: 0.00000015
+      output_cost_per_token: 0.0000006
 
+  # F2
   - model_name: helpdesk-suggest
     litellm_params:
       model: anthropic/claude-fake-large
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 30
+      stream_timeout: 3
       input_cost_per_token: 0.000003
       output_cost_per_token: 0.000015
+  - model_name: helpdesk-suggest-alt
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+      timeout: 30
+      stream_timeout: 3
+      input_cost_per_token: 0.0000025
+      output_cost_per_token: 0.00001
+  - model_name: helpdesk-suggest-weak
+    litellm_params:
+      model: anthropic/claude-fake-mini
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 30
+      stream_timeout: 3
+      input_cost_per_token: 0.0000008
+      output_cost_per_token: 0.000004
 
+  # F3
   - model_name: helpdesk-topics
     litellm_params:
       model: anthropic/claude-fake-large
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 15
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000015
+  - model_name: helpdesk-topics-alt
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+      timeout: 15
+      input_cost_per_token: 0.0000025
+      output_cost_per_token: 0.00001
+  - model_name: helpdesk-topics-weak
+    litellm_params:
+      model: anthropic/claude-fake-mini
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 15
+      input_cost_per_token: 0.0000008
+      output_cost_per_token: 0.000004
+
+  # F4
+  - model_name: helpdesk-extract
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+      timeout: 3
+      input_cost_per_token: 0.0000025
+      output_cost_per_token: 0.00001
+  - model_name: helpdesk-extract-alt
+    litellm_params:
+      model: anthropic/claude-fake-large
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      timeout: 3
       input_cost_per_token: 0.000003
       output_cost_per_token: 0.000015
 
+router_settings:
+  # Retry só para falha transitória (5xx, 429), com backoff exponencial; timeout não é repetido
+  # no mesmo destino: vai direto para o fallback, para caber no orçamento de latência.
+  num_retries: 2
+  retry_policy:
+    InternalServerErrorRetries: 2
+    RateLimitErrorRetries: 2
+    TimeoutErrorRetries: 0
+    BadRequestErrorRetries: 0
+    AuthenticationErrorRetries: 0
+    ContentPolicyViolationErrorRetries: 0
+  retry_after: 0.5
+  # Sem circuit breaker (fora de escopo): cada requisição tenta o primário de novo.
+  disable_cooldowns: true
+  fallbacks:
+    - helpdesk-classify: [helpdesk-classify-alt, helpdesk-classify-weak]
+    - helpdesk-suggest: [helpdesk-suggest-alt, helpdesk-suggest-weak]
+    - helpdesk-topics: [helpdesk-topics-alt, helpdesk-topics-weak]
+    - helpdesk-extract: [helpdesk-extract-alt]
+
 litellm_settings:
-  request_timeout: 25
+  request_timeout: 30
+  drop_params: true
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

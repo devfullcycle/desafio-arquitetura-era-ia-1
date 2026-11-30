@@ -1,6 +1,20 @@
-# Chaves virtuais criadas automaticamente na subida do gateway (gateway/bootstrap_keys.py).
-# value_env: a chave vem de uma variável de ambiente; value: valor fixo (só para chaves de demonstração).
+# Chaves virtuais criadas/reconciliadas automaticamente na subida do gateway (gateway/bootstrap_keys.py).
+# value_env: o valor vem de variável de ambiente; value: valor fixo (só para as chaves de demonstração).
+# Valores de orçamento em US$, com os preços declarados em config.yaml (ADR 0005).
 keys:
   - alias: helpdesk-app
     value_env: HELPDESK_GATEWAY_KEY
     models: [helpdesk-classify, helpdesk-suggest, helpdesk-topics, helpdesk-extract]
+    max_budget: 150
+    budget_duration: 30d
+    rpm_limit: 600
+
+  - alias: governance-demo-budget
+    value: sk-demo-budget-0001
+    models: [helpdesk-classify]
+    max_budget: 0.0001
+
+  - alias: governance-demo-rpm
+    value: sk-demo-rpm-0001
+    models: [helpdesk-classify]
+    rpm_limit: 2
