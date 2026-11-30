@@ -1,0 +1,11 @@
+component,ca,ce,i,a,d
+adapters.gateway,1,1,0.50,0.00,0.50
+adapters.jobs,1,2,0.67,0.00,0.33
+adapters.tickets,1,1,0.50,0.00,0.50
+classification,1,2,0.67,0.00,0.33
+extraction,1,2,0.67,0.00,0.33
+main,0,9,1.00,0.00,0.00
+ports,8,1,0.11,0.75,0.14
+report,1,2,0.67,0.00,0.33
+schemas,7,0,0.00,0.00,1.00
+suggestion,1,2,0.67,0.00,0.33
