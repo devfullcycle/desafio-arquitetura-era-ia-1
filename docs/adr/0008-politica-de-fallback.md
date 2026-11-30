@@ -21,7 +21,7 @@ Chamadas diretas ao provider simulado (`large` e `mini` dos dois providers), mai
 |---|---|---|---|
 | `classify` | `{"category": "delivery", "priority": "high"}` em 1,09 s | idêntico, em 0,38 s | **0 de 5.000** tickets com classificação diferente |
 | `suggest` | 2.424 caracteres (606 tokens), 15,95 s | 1.066 caracteres (267 tokens), 2,08 s | texto válido, no mesmo tom, **com menos da metade do conteúdo** |
-| `topics` | 15 temas no lote de 150 tickets, 9,83 s | idêntico, em 2,71 s | **nenhuma diferença** no lote medido |
+| `topics` | 15 temas no lote de 150 tickets, 9,83 s | idêntico, em 2,71 s | **0 de 34** lotes do mês (5.000 tickets, lotes de 150) com saída diferente |
 | `extract` | `"#605065"` para "nota fiscal 902341 ... pedido #605065" | `"#902341"`: pegou o número da **nota fiscal** | **1.533 de 5.000** tickets (30,7%) com saída diferente: 717 números de pedido errados e 953 produtos perdidos (`null`) |
 
 ## Opções consideradas
@@ -52,7 +52,7 @@ Quem consome é um atendente humano que lê e edita antes de enviar. O mini entr
 
 #### F3 Relatório de temas: aceita o mini
 
-Quem consome é um painel interno, sem urgência. A saída do mini foi idêntica no lote medido, e o relatório é agregado (contagens), o que dilui erros pontuais. Falhar obrigaria a repetir um processamento de 34 lotes. **Decisão: `helpdesk-topics-weak` = `claude-fake-mini`.**
+Quem consome é um painel interno, sem urgência. A saída do mini foi idêntica à do large nos 34 lotes do mês, e o relatório é agregado (contagens), o que dilui erros pontuais. Falhar obrigaria a repetir um processamento de 34 lotes. **Decisão: `helpdesk-topics-weak` = `claude-fake-mini`.**
 
 #### F4 Extrair dados do pedido: falha explicitamente
 

@@ -16,7 +16,7 @@ A aplicação não conhece mais nenhum provider, modelo físico ou credencial. E
 
 ## Diagnóstico da v1
 
-Tudo medido pela borda (`localhost:8000`) na tag `v1-coupled`, com o `provider-fake` em modo normal salvo indicação. Os SDKs da v1 (`openai==3.19.0`, `anthropic==1.8.0`) usam por padrão `timeout=600 s` e `max_retries=2` (conferido com `openai.DEFAULT_TIMEOUT` e `DEFAULT_MAX_RETRIES` no container).
+Tudo medido pela borda (`localhost:8000`) na tag `v1-coupled`, com o `provider-fake` em modo normal salvo indicação. Os caminhos e linhas de `app/` citados nesta seção referem-se à tag `v1-coupled`: `config.py` e `llm.py` foram removidos na refatoração (`docs/refactoring-plan.md`, seção 3). Os SDKs da v1 (`openai==3.19.0`, `anthropic==1.8.0`) usam por padrão `timeout=600 s` e `max_retries=2` (conferido com `openai.DEFAULT_TIMEOUT` e `DEFAULT_MAX_RETRIES` no container).
 
 ### Dor 1: o relatório do mês não chega
 
