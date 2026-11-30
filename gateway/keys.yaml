@@ -1,0 +1,6 @@
+# Chaves virtuais criadas automaticamente na subida do gateway (gateway/bootstrap_keys.py).
+# value_env: a chave vem de uma variável de ambiente; value: valor fixo (só para chaves de demonstração).
+keys:
+  - alias: helpdesk-app
+    value_env: HELPDESK_GATEWAY_KEY
+    models: [helpdesk-classify, helpdesk-suggest, helpdesk-topics, helpdesk-extract]
