@@ -7,11 +7,12 @@ from .ports import LanguageModel
 from .schemas import OrderData, TicketInput
 
 CAPABILITY = "helpdesk-extract"
+TIMEOUT_SECONDS = 13.0
 ORDER_FORMAT = re.compile(r"^#\d{6}$")
 
 
 def extract(ticket: TicketInput, model: LanguageModel) -> OrderData:
-    text = model.complete(CAPABILITY, "extract", ticket.text)
+    text = model.complete(CAPABILITY, "extract", ticket.text, TIMEOUT_SECONDS)
     data = json.loads(text)
     order_number = data.get("order_number")
     if order_number is not None and not ORDER_FORMAT.match(order_number):
