@@ -1,20 +1,25 @@
+from tests.support.clients import wait_report
+
 ROUTE = "/reports/topics"
 
 
+def request_report(helpdesk, start: str, end: str) -> dict:
+    accepted = helpdesk.post(ROUTE, json={"start": start, "end": end})
+    assert accepted.status_code == 202
+    final_status = wait_report(helpdesk, accepted.headers["location"], timeout_seconds=120)
+    assert final_status.status_code == 303
+    result = helpdesk.get(final_status.headers["location"])
+    assert result.status_code == 200
+    return result.json()
+
+
 def test_reports_topics_merging_batches(helpdesk, golden):
-    expected = golden("topics_2026-08-01_2026-08-02.json")
-
-    response = helpdesk.post(ROUTE, json={"start": "2026-08-01", "end": "2026-08-02"})
-
-    assert response.status_code == 200
-    assert response.json() == expected
+    assert request_report(helpdesk, "2026-08-01", "2026-08-02") == golden("topics_2026-08-01_2026-08-02.json")
 
 
 def test_reports_empty_period_without_topics(helpdesk):
-    response = helpdesk.post(ROUTE, json={"start": "2026-09-01", "end": "2026-09-30"})
-
-    assert response.status_code == 200
-    assert response.json() == {"start": "2026-09-01", "end": "2026-09-30", "total_tickets": 0, "topics": []}
+    assert request_report(helpdesk, "2026-09-01", "2026-09-30") == {
+        "start": "2026-09-01", "end": "2026-09-30", "total_tickets": 0, "topics": []}
 
 
 def test_rejects_start_after_end(helpdesk):

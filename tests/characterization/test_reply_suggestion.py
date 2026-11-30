@@ -1,19 +1,22 @@
 import pytest
 
+from tests.support.clients import read_sse
+
 ROUTE = "/tickets/reply-suggestion"
 
 
-def test_suggests_reply_in_response_body(helpdesk, golden):
+def test_streams_the_same_suggestion_text_as_v1(helpdesk, golden):
     expected = golden("suggestion_TK-00042.json")
 
-    response = helpdesk.post(ROUTE, json={
+    result = read_sse(helpdesk, ROUTE, {
         "ticket_id": "TK-00042",
         "text": "Meu pedido #481516 não chegou e já passou do prazo, urgente",
     })
 
-    assert response.status_code == 200
-    assert response.headers["content-type"] == "application/json"
-    assert response.json() == expected
+    assert result.status == 200
+    assert result.content_type.startswith("text/event-stream")
+    assert result.text == expected["suggestion"]
+    assert result.final_event == ("end", {"ticket_id": "TK-00042"})
 
 
 @pytest.mark.parametrize(
