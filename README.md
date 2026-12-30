@@ -262,3 +262,32 @@ $ curl -s localhost:8090/admin/calls
 Reiniciar não basta: o modelo só mudou depois de reconstruir a imagem e recriar o container, o que levou 12 s localmente, sem contar o processo de deploy. A alteração foi desfeita em seguida (`git restore app/helpdesk/config.py` e novo build).
 
 Causa: os nomes dos modelos estão fixos em `app/helpdesk/config.py:10-13`, e `app/Dockerfile:6` copia o código para dentro da imagem (`COPY helpdesk ./helpdesk`).
+
+
+## Como rodar
+
+Pré-requisitos: Docker e Docker Compose v2.
+
+### Subir o ambiente
+
+```bash
+cp .env.example .env
+docker compose up -d --build --wait
+curl -s localhost:8000/health
+```
+
+### Testes de caracterização
+
+Com o ambiente no ar, a partir da raiz do repositório:
+
+```bash
+./tests/characterization/run.sh
+```
+
+A suíte exercita as 4 features pela borda (`localhost:8000`) e compara o status e o corpo inteiro das respostas com o que a `v1-coupled` devolve. Ela roda em um container Python descartável, então não é preciso instalar nada além do Docker, e leva pouco mais de um minuto. No início, chama `POST /admin/reset` no provider simulado, o que volta tudo ao modo normal e limpa o registro de chamadas.
+
+Argumentos extras são repassados ao `pytest`. Por exemplo, para rodar só os testes da extração:
+
+```bash
+./tests/characterization/run.sh -k extraction
+```

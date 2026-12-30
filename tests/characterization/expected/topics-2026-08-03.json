@@ -1,0 +1,142 @@
+{
+  "start": "2026-08-03",
+  "end": "2026-08-03",
+  "total_tickets": 169,
+  "topics": [
+    {
+      "topic": "Atraso na entrega",
+      "count": 18,
+      "examples": [
+        "TK-00283",
+        "TK-00285",
+        "TK-00293"
+      ]
+    },
+    {
+      "topic": "Pedido extraviado",
+      "count": 17,
+      "examples": [
+        "TK-00289",
+        "TK-00290",
+        "TK-00295"
+      ]
+    },
+    {
+      "topic": "Problema no rastreio",
+      "count": 16,
+      "examples": [
+        "TK-00280",
+        "TK-00284",
+        "TK-00300"
+      ]
+    },
+    {
+      "topic": "Acesso à conta",
+      "count": 14,
+      "examples": [
+        "TK-00281",
+        "TK-00291",
+        "TK-00294"
+      ]
+    },
+    {
+      "topic": "Estorno pendente",
+      "count": 14,
+      "examples": [
+        "TK-00276",
+        "TK-00287",
+        "TK-00335"
+      ]
+    },
+    {
+      "topic": "Pix não reconhecido",
+      "count": 13,
+      "examples": [
+        "TK-00282",
+        "TK-00311",
+        "TK-00316"
+      ]
+    },
+    {
+      "topic": "Arrependimento de compra",
+      "count": 11,
+      "examples": [
+        "TK-00275",
+        "TK-00286",
+        "TK-00310"
+      ]
+    },
+    {
+      "topic": "Defeito de fabricação",
+      "count": 11,
+      "examples": [
+        "TK-00277",
+        "TK-00298",
+        "TK-00317"
+      ]
+    },
+    {
+      "topic": "Produto danificado",
+      "count": 11,
+      "examples": [
+        "TK-00279",
+        "TK-00292",
+        "TK-00315"
+      ]
+    },
+    {
+      "topic": "Troca por tamanho",
+      "count": 10,
+      "examples": [
+        "TK-00306",
+        "TK-00329",
+        "TK-00350"
+      ]
+    },
+    {
+      "topic": "Outros assuntos",
+      "count": 9,
+      "examples": [
+        "TK-00288",
+        "TK-00307",
+        "TK-00353"
+      ]
+    },
+    {
+      "topic": "Problema com boleto",
+      "count": 8,
+      "examples": [
+        "TK-00312",
+        "TK-00325",
+        "TK-00336"
+      ]
+    },
+    {
+      "topic": "Cobrança duplicada",
+      "count": 6,
+      "examples": [
+        "TK-00296",
+        "TK-00309",
+        "TK-00323"
+      ]
+    },
+    {
+      "topic": "Produto não liga",
+      "count": 6,
+      "examples": [
+        "TK-00278",
+        "TK-00308",
+        "TK-00375"
+      ]
+    },
+    {
+      "topic": "Cupom de desconto",
+      "count": 5,
+      "examples": [
+        "TK-00303",
+        "TK-00314",
+        "TK-00333"
+      ]
+    }
+  ]
+}
